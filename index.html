@@ -2,30 +2,36 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Kinjal Parth Pokar – Lead QA Engineer</title>
-<meta name="description" content="Resume of Kinjal Parth Pokar, Lead QA Engineer with 10 years in software testing and QA automation.">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinjal Parth Pokar – Lead Automation Engineer</title>
+<meta name="description" content="Resume of Kinjal Parth Pokar, Lead Automation Engineer with 10 years in software testing and QA automation.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#FCFCFB; --ink:#1B2430; --muted:#5B6672; --accent:#1F4E5F; --rule:#D9DEE3; --tint:#EEF3F5;
-  --serif:"Source Serif 4", Georgia, serif; --sans:"IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+  --paper:#FCFCFB; --ink:#1B2430; --muted:#5B6672; --accent:#1F4E5F; --rule:#D9DEE3; --tint:#EEF3F5; --focus:#1F4E5F;
+  --serif:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans:"IBM Plex Sans", "Segoe UI", Roboto, Arial, sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
-  :root{ --paper:#12181F; --ink:#E7ECF0; --muted:#9AA7B2; --accent:#7FB8C9; --rule:#2B3640; --tint:#1A232C; color-scheme:dark; }
+  :root:not([data-theme="light"]){ --paper:#12181F; --ink:#E7ECF0; --muted:#9AA7B2; --accent:#7FB8C9; --rule:#2B3640; --tint:#1A232C; --focus:#7FB8C9; color-scheme:dark; }
 }
-*{ box-sizing:border-box; }
-body{ margin:0; background:var(--paper); color:var(--ink); font:400 16px/1.6 var(--sans); }
+html{ scroll-padding-top:env(safe-area-inset-top,0px); }
+*,*::before,*::after{ box-sizing:inherit; }
+body{ margin:0; background:var(--paper); color:var(--ink); font:400 16px/1.6 var(--sans); -webkit-text-size-adjust:100%; }
 .wrap{ max-width:820px; margin:0 auto; padding:56px 24px 72px; }
 a{ color:var(--accent); text-underline-offset:3px; }
-h1{ font:700 clamp(2.4rem,7vw,3.6rem)/1.05 var(--serif); margin:0; letter-spacing:-.01em; }
-.role{ font:500 1.25rem/1.3 var(--serif); color:var(--accent); margin:.5rem 0 0; }
+a:focus-visible,button:focus-visible{ outline:3px solid var(--focus); outline-offset:3px; border-radius:2px; }
+header h1{ font:700 clamp(2.4rem,7vw,3.6rem)/1.05 var(--serif); letter-spacing:-.01em; margin:0; }
+header .role{ font:500 1.25rem/1.3 var(--serif); color:var(--accent); margin:.5rem 0 0; }
 .contact{ list-style:none; padding:0; margin:1.25rem 0 0; display:flex; flex-wrap:wrap; gap:.35rem 1.75rem; color:var(--muted); font-size:.95rem; }
-.actions{ margin-top:1.5rem; }
-.btn{ font:600 .95rem/1 var(--sans); padding:.8rem 1.2rem; border-radius:4px; border:1.5px solid var(--accent); background:var(--accent); color:var(--paper); text-decoration:none; display:inline-block; }
+.contact li{ margin:0; }
+.actions{ margin-top:1.5rem; display:flex; flex-wrap:wrap; align-items:center; gap:.75rem 1rem; }
+.btn{ appearance:none; font:600 .95rem/1 var(--sans); padding:.8rem 1.2rem; border-radius:4px; border:1.5px solid var(--accent); background:var(--accent); color:var(--paper); cursor:pointer; text-decoration:none; display:inline-block; }
+.btn:hover{ filter:brightness(1.1); }
 section{ margin-top:3rem; padding-top:1.5rem; border-top:1px solid var(--rule); }
 h2{ font:600 1.5rem/1.2 var(--serif); color:var(--accent); margin:0 0 1rem; }
 .summary{ font-size:1.075rem; max-width:68ch; margin:0; }
@@ -36,133 +42,119 @@ h2{ font:600 1.5rem/1.2 var(--serif); color:var(--accent); margin:0 0 1rem; }
 .org{ margin:.1rem 0 .6rem; color:var(--muted); font-size:.95rem; }
 .job ul{ margin:0; padding-left:1.1rem; }
 .job li{ margin:.35rem 0; max-width:70ch; }
-.job li::marker,.awards li::marker{ color:var(--accent); }
+.job li::marker{ color:var(--accent); }
 dl.skills{ display:grid; grid-template-columns:10.5rem 1fr; gap:.7rem 2rem; margin:0; }
 dl.skills dt{ font-weight:600; }
-dl.skills dd{ margin:0; max-width:70ch; }
+dl.skills dd{ margin:0; color:var(--ink); max-width:70ch; }
 .awards{ margin:0; padding-left:1.1rem; max-width:70ch; }
 .awards li{ margin:.4rem 0; }
+.awards li::marker{ color:var(--accent); }
 .voices{ list-style:none; margin:0; padding:0; display:grid; gap:1rem; }
 .voices li{ background:var(--tint); border-left:3px solid var(--accent); padding:.9rem 1.1rem; max-width:70ch; }
 .src{ color:var(--muted); font-size:.9rem; margin:.9rem 0 0; }
+.edu{ margin:0; max-width:70ch; }
 @media (max-width:640px){
   .wrap{ padding:36px 20px 56px; }
   .job,dl.skills{ grid-template-columns:1fr; }
+  dl.skills dd{ margin-bottom:.5rem; }
   .when{ order:-1; }
+}
+@media print{
+  :root{ --paper:#fff; --ink:#1B2430; --muted:#4A5560; --accent:#1F4E5F; --rule:#cfd6dc; --tint:#fff; }
+  body{ font-size:10pt; line-height:1.4; }
+  .wrap{ padding:0; max-width:none; }
+  .actions{ display:none; }
+  section{ margin-top:1.1rem; padding-top:.7rem; break-inside:avoid-page; }
+  .job{ break-inside:avoid; padding:.6rem 0; }
 }
 </style>
 </head>
 <body>
-  <main class="wrap">
-    <header>
-      <h1>Kinjal Parth Pokar</h1>
-      <p class="role">Lead QA Engineer</p>
-      <ul class="contact">
-        <li>Ahmedabad, India</li>
-        <li><a href="mailto:kinjalbhagdev33@gmail.com">kinjalbhagdev33@gmail.com</a></li>
-        <li><a href="tel:+919574156285">+91 95741 56285</a></li>
-        <li><a href="https://www.linkedin.com/in/kinjal-bhagdev-5238a3b0" rel="noopener">linkedin.com/in/kinjal-bhagdev-5238a3b0</a></li>
-        <li>Notice period: 2 months</li>
-      </ul>
-      <div class="actions">
-        <a class="btn" href="Kinjal_Parth_Pokar_Lead_QA_Engineer_Resume.pdf" download>Download PDF</a>
-      </div>
-    </header>
+<main class="wrap">
+  <header>
+    <h1>Kinjal Parth Pokar</h1>
+    <p class="role">Lead Automation Engineer</p>
+    <ul class="contact">
+      <li>Ahmedabad, India</li>
+      <li><a href="mailto:kinjalbhagdev33@gmail.com">kinjalbhagdev33@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/kinjal-bhagdev-5238a3b0" rel="noopener noreferrer">linkedin.com/in/kinjal-bhagdev-5238a3b0</a></li>
+    </ul>
+    <div class="actions">
+      <a class="btn" id="dl" download="Kinjal_Parth_Pokar_Lead_QA_Engineer_Resume.pdf" href="#">Download PDF</a>
+    </div>
+  </header>
 
-    <section>
-      <h2>Summary</h2>
-      <p class="summary">QA engineer with 10 years in software testing, now working at lead level on Thomson Reuters’ legal products. Builds and stabilises Playwright automation on a Page Object Model framework, owns functional, regression and API testing, and reviews teammates’ automation as a code owner. Drives AI into everyday QA — Claude Code and GitHub Copilot over Azure DevOps and GitHub MCPs — and built tooling that feeds automation results straight into test plans. Recognised with Star of the Squad and an Innovation Trail Blazer award, and known on the team for thorough testing, early and clear issue reporting, and sharing automation knowledge widely.</p>
-    </section>
+  <section aria-labelledby="h-sum">
+    <h2 id="h-sum">Summary</h2>
+    <p class="summary">Automation-focused QA engineer with 10 years in software testing, now leading test automation on Thomson Reuters’ legal products. Builds and stabilises Playwright automation in TypeScript on a Page Object Model framework, owns functional, regression and API testing, and reviews teammates’ automation as a code owner. Drives AI into everyday QA — Claude Code and GitHub Copilot over Azure DevOps and GitHub MCPs — and built tooling that feeds automation results straight into test plans. Recognised with Star of the Squad and an Innovation Trail Blazer award, and known on the team for thorough testing, early and clear issue reporting, and sharing automation knowledge widely.</p>
+  </section>
 
-    <section>
-      <h2>Experience</h2>
-      <article class="job">
-        <div class="when">Jul 2024 – Present</div>
-        <div class="what">
-          <h3>Senior QA Engineer</h3>
-          <p class="org">Thomson Reuters Pvt. Ltd., Ahmedabad</p>
-          <ul>
-          <li>Own functional, regression and API testing across Thomson Reuters legal products — HighQ, CoCounsel, Legal Tracker, Dataviz and iSheets — building Playwright automation on a Page Object Model framework and validating APIs with Postman and Swagger.</li>
-          <li>Shipped 43 merged pull requests and reviewed 93 as a code owner (~7–8 a week), focusing reviews on locator strict-mode, wait and race handling, WijMo grids and shadow-DOM patterns to catch issues before merge.</li>
-          <li>Stabilised the automation suite: brought the fast-changing AI and Dataviz suites to 80–90% pass stability, fixed 80+ regression cases, and cleared the flaky-test mismatch list to zero by fixing root causes instead of rerunning.</li>
-          <li>Created GitHub Actions workflows (with AI assistance) that run the suites on a schedule or on demand, and built a tool using Claude that writes automation results from GitHub jobs straight into the Azure DevOps test plan, replacing manual pass/fail updates.</li>
-          <li>On the Release Validation Testing team, validated every monthly maintenance release (~2 days) and ran post-sprint validation (~3 days), owned release setup, and gave QA sign-off with no major defects missed afterward — supporting a team cut in the release-testing cycle from 7 days to 4.</li>
-          <li>Embedded AI in daily QA with Claude Code, GitHub Copilot and Cline over Azure DevOps and GitHub MCPs (about half of merged PRs were AI-assisted), and worked shift-left — joining grooming and design early and writing tests before features were fully built.</li>
-          <li>Ran Playwright knowledge-transfer sessions, onboarded developers and QA engineers, and documented Legal Tracker functionality for the team.</li>
-          </ul>
-        </div>
-      </article>
-      <article class="job">
-        <div class="when">Aug 2022 – Jul 2024</div>
-        <div class="what">
-          <h3>Senior QA Engineer</h3>
-          <p class="org">Assetrak Solutions Pvt. Ltd., Rajkot</p>
-          <ul>
-          <li>Led QA for a scrum team: managed the team, sprint building and planning, and the Jira dashboard.</li>
-          <li>Analysed new features and wrote test scenarios; ran functional and regression testing of the web application.</li>
-          <li>Documented defects, drafted release notes and owned product quality through each release.</li>
-          </ul>
-        </div>
-      </article>
-      <article class="job">
-        <div class="when">Jul 2018 – Jul 2022</div>
-        <div class="what">
-          <h3>QA Engineer</h3>
-          <p class="org">Prolix Technikos, Rajkot</p>
-          <ul>
-          <li>Wrote and ran Selenium automation for a web application using PHPUnit.</li>
-          <li>Performed functional and regression testing of the web application.</li>
-          </ul>
-        </div>
-      </article>
-      <article class="job">
-        <div class="when">Dec 2016 – Jul 2018</div>
-        <div class="what">
-          <h3>Junior Software Engineer</h3>
-          <p class="org">HighQ Solutions Pvt. Ltd., Ahmedabad</p>
-          <ul>
-          <li>Wrote and ran automation tests for an iOS application using Appium and Selenium WebDriver.</li>
-          <li>Performed functional and regression testing of the iOS application.</li>
-          </ul>
-        </div>
-      </article>
-    </section>
+  <section aria-labelledby="h-exp">
+    <h2 id="h-exp">Experience</h2>
+    <article class="job">
+  <div class="when">Jul 2024 – Present</div>
+  <div class="what">
+    <h3>Senior QA Engineer</h3>
+    <p class="org">Thomson Reuters Pvt. Ltd., Ahmedabad</p>
+    <ul><li>Own functional, regression and API testing across Thomson Reuters legal products — HighQ, CoCounsel, Legal Tracker, Dataviz and iSheets — writing Playwright automation in TypeScript on a Page Object Model framework, which I extended to cover API-layer testing with Postman and Swagger.</li><li>Shipped 43 merged pull requests and reviewed 93 as a code owner (~7–8 a week), focusing reviews on locator strict-mode, wait and race handling, WijMo grids and shadow-DOM patterns to catch issues before merge.</li><li>Stabilised the automation suite: brought the fast-changing AI and Dataviz suites to 80–90% pass stability, fixed 80+ regression cases, and cleared the flaky-test mismatch list to zero by fixing root causes — debugging with the Playwright Trace Viewer and UI mode — instead of rerunning.</li><li>Created GitHub Actions workflows (with AI assistance) that run the suites on a schedule or on demand, and built a tool using Claude that writes automation results from GitHub jobs straight into the Azure DevOps test plan, replacing manual pass/fail updates.</li><li>On the Release Validation Testing team, validated every monthly maintenance release (~2 days) and ran post-sprint validation (~3 days), owned release setup, and gave QA sign-off with no major defects missed afterward — supporting a team cut in the release-testing cycle from 7 days to 4.</li><li>Embedded AI in daily QA with Claude Code, GitHub Copilot and Cline over Azure DevOps and GitHub MCPs (about half of merged PRs were AI-assisted), and worked shift-left — joining grooming and design early and writing tests before features were fully built.</li><li>Ran Playwright knowledge-transfer sessions, onboarded developers and QA engineers, and documented Legal Tracker functionality for the team.</li></ul>
+  </div>
+</article>
+<article class="job">
+  <div class="when">Aug 2022 – Jul 2024</div>
+  <div class="what">
+    <h3>Senior QA Engineer</h3>
+    <p class="org">Assetrak Solutions Pvt. Ltd., Rajkot</p>
+    <ul><li>Led QA for a scrum team: managed the team, sprint building and planning, and the Jira dashboard.</li><li>Analysed new features and wrote test scenarios; ran functional and regression testing of the web application.</li><li>Documented defects, drafted release notes and owned product quality through each release.</li></ul>
+  </div>
+</article>
+<article class="job">
+  <div class="when">Jul 2018 – Jul 2022</div>
+  <div class="what">
+    <h3>QA Engineer</h3>
+    <p class="org">Prolix Technikos, Rajkot</p>
+    <ul><li>Wrote and ran Selenium automation for a web application using PHPUnit.</li><li>Performed functional and regression testing of the web application.</li></ul>
+  </div>
+</article>
+<article class="job">
+  <div class="when">Dec 2016 – Jul 2018</div>
+  <div class="what">
+    <h3>Junior Software Engineer</h3>
+    <p class="org">HighQ Solutions Pvt. Ltd., Ahmedabad</p>
+    <ul><li>Wrote and ran automation tests for an iOS application using Appium and Selenium WebDriver.</li><li>Performed functional and regression testing of the iOS application.</li></ul>
+  </div>
+</article>
 
-    <section>
-      <h2>Skills</h2>
-      <dl class="skills">
-        <dt>Test automation</dt><dd>Playwright, Selenium (Java, PHPUnit), Appium (iOS), TestNG, Page Object Model</dd>
-        <dt>API testing</dt><dd>Postman, Swagger, API test automation</dd>
-        <dt>CI and AI tooling</dt><dd>GitHub Actions, Azure DevOps, GitHub and ADO MCPs, Claude Code, GitHub Copilot, Cline, Drill4J</dd>
-        <dt>QA leadership</dt><dd>Test planning and traceability, release validation and sign-off, code-owner PR reviews, shift-left and risk-based testing, mentoring and KT</dd>
-        <dt>Process and tools</dt><dd>Agile and Scrum, SDLC and STLC, Jira, GitHub; working knowledge of SQL and databases</dd>
-        <dt>Languages</dt><dd>Java, PHP (basic), C, C++; HTML, CSS, Bootstrap (basic)</dd>
-      </dl>
-    </section>
+  </section>
 
-    <section>
-      <h2>Awards &amp; recognition</h2>
-      <ul class="awards">
-        <li>Star of the Squad — May 2026, for sprint contributions (Thomson Reuters).</li>
-        <li>H2 Innovation Trail Blazer Award — HighQ MCP Mission Team, 2025 Hall of Fame.</li>
-        <li>Winner, Snowflake Data Hackathon (team).</li>
-        <li>Context Center (AI tool) — 3rd place, in-office hackathon.</li>
-      </ul>
-    </section>
+  <section aria-labelledby="h-skills">
+    <h2 id="h-skills">Skills</h2>
+    <dl class="skills"><dt>Test automation</dt><dd>Playwright (TypeScript), Selenium (Java, PHPUnit), Appium (iOS), TestNG, Page Object Model, Trace Viewer and UI mode</dd><dt>API testing</dt><dd>Postman, Swagger, API-layer test automation</dd><dt>Languages</dt><dd>TypeScript, JavaScript, Java; PHP and SQL (basic); HTML, CSS, Bootstrap (basic)</dd><dt>CI and AI tooling</dt><dd>GitHub Actions, Azure DevOps, GitHub and ADO MCPs, Claude Code, GitHub Copilot, Cline, Drill4J</dd><dt>QA leadership</dt><dd>Test planning and traceability, release validation and sign-off, code-owner PR reviews, shift-left and risk-based testing, mentoring and KT</dd><dt>Process and delivery</dt><dd>Agile and Scrum, SDLC and STLC, Jira, GitHub, cross-browser and parallel execution</dd></dl>
+  </section>
 
-    <section>
-      <h2>Colleague feedback</h2>
-      <ul class="voices">
-        <li>Thorough test design and full dedication to each scenario, so very little slips past. Raises issues early and clearly, and shares automation and Playwright knowledge that strengthens the whole team.</li>
-        <li>Strong ownership and quick learning. Uses AI tools to speed up problem solving and reduce risk before it reaches delivery, and fosters a collaborative team culture.</li>
-      </ul>
-      <p class="src">Summarised from peer feedback in the Thomson Reuters 2026 year-end review.</p>
-    </section>
+  <section aria-labelledby="h-aw">
+    <h2 id="h-aw">Awards &amp; recognition</h2>
+    <ul class="awards"><li>Star of the Squad — May 2026, for sprint contributions (Thomson Reuters).</li><li>H2 Innovation Trail Blazer Award — HighQ MCP Mission Team, 2025 Hall of Fame.</li><li>Winner, Snowflake Data Hackathon (team).</li><li>Context Center (AI tool) — 3rd place, in-office hackathon.</li></ul>
+  </section>
 
-    <section>
-      <h2>Education</h2>
-      <p>BE (Information Technology), GTU. B. H. Gardi College of Engineering &amp; Technology, Rajkot, 2017. CPI 8.50</p>
-    </section>
-  </main>
+  <section aria-labelledby="h-fb">
+    <h2 id="h-fb">Colleague feedback</h2>
+    <ul class="voices"><li>Thorough test design and full dedication to each scenario, so very little slips past. Raises issues early and clearly, and shares automation and Playwright knowledge that strengthens the whole team.</li><li>Strong ownership and quick learning. Uses AI tools to speed up problem solving and reduce risk before it reaches delivery, and fosters a collaborative team culture.</li></ul>
+    <p class="src">Summarised from peer feedback in the Thomson Reuters 2026 year-end review.</p>
+  </section>
+
+  <section aria-labelledby="h-edu">
+    <h2 id="h-edu">Education</h2>
+    <p class="edu">BE (Information Technology), GTU. B. H. Gardi College of Engineering &amp; Technology, Rajkot, 2017. CPI 8.50</p>
+  </section>
+</main>
+<script>
+(function(){
+  var B64="JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNSAwIFIKPj4KZW5kb2JqCjIgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YxIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKMyAwIG9iago8PAovQmFzZUZvbnQgL1RpbWVzLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQSA8PAovUyAvVVJJIC9UeXBlIC9BY3Rpb24gL1VSSSAoaHR0cHM6Ly93d3cubGlua2VkaW4uY29tL2luL2tpbmphbC1iaGFnZGV2LTUyMzhhM2IwKQo+PiAvQm9yZGVyIFsgMCAwIDAgXSAvUmVjdCBbIDUxLjM1NDMzIDc0Mi45ODMzIDIxMC44MDE1IDc1My41NDMzIF0gL1N1YnR5cGUgL0xpbmsgL1R5cGUgL0Fubm90Cj4+CmVuZG9iago1IDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YzIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNiAwIG9iago8PAovQW5ub3RzIFsgNCAwIFIgXSAvQ29udGVudHMgMTEgMCBSIC9NZWRpYUJveCBbIDAgMCA1OTUuMjc1NiA4NDEuODg5OCBdIC9QYXJlbnQgMTAgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIAogIC9UcmFucyA8PAoKPj4gL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjcgMCBvYmoKPDwKL0NvbnRlbnRzIDEyIDAgUiAvTWVkaWFCb3ggWyAwIDAgNTk1LjI3NTYgODQxLjg4OTggXSAvUGFyZW50IDEwIDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago4IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgMTAgMCBSIC9UeXBlIC9DYXRhbG9nCj4+CmVuZG9iago5IDAgb2JqCjw8Ci9BdXRob3IgKEtpbmphbCBQYXJ0aCBQb2thcikgL0NyZWF0aW9uRGF0ZSAoRDoyMDI2MTIzMTEwMzQyNSswMCcwMCcpIC9DcmVhdG9yIChcKHVuc3BlY2lmaWVkXCkpIC9LZXl3b3JkcyAoKSAvTW9kRGF0ZSAoRDoyMDI2MTIzMTEwMzQyNSswMCcwMCcpIC9Qcm9kdWNlciAoUmVwb3J0TGFiIFBERiBMaWJyYXJ5IC0gXChvcGVuc291cmNlXCkpIAogIC9TdWJqZWN0IChcKHVuc3BlY2lmaWVkXCkpIC9UaXRsZSAoS2luamFsIFBhcnRoIFBva2FyIC0gTGVhZCBBdXRvbWF0aW9uIEVuZ2luZWVyKSAvVHJhcHBlZCAvRmFsc2UKPj4KZW5kb2JqCjEwIDAgb2JqCjw8Ci9Db3VudCAyIC9LaWRzIFsgNiAwIFIgNyAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjExIDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDM1NTAKPj4Kc3RyZWFtCkdiITtmPkJedVUmcTlTWVcwXVhQRGhddWZpdEIqWFFGc0lCM1E/WlA/aERkajFzZl4hYG1aX09FY1VsX0RjUVBlTz9jLjtAVl8kRyFlUiNIbEZNQjk8QWI4Lm49UUtVKzBHViM5XTRJOSpINThOYmVXYWMrIiE/REc0T1k5JGBAKUUzNDlYdVNkMnNDQ1szcTwkR1gkPzo9L0lBP291Kl9vWGFnVElzRCdqbywicDc7aTEkUFo5Zi1VXDY9UClPRllvYywuViw6TiopTiM/bU0naUkwbClWUi9FLllKJjZcampFTEtKbm0qWCwlYCVjRjRoUkAqcGsoWyE7LmxYKSpuJGJWRkEvZ1MtImRldW8xWjtoLT1kMHJQSVg0RDU9cSczZGNCbkxeaF1tW0RcKFNLSUU6PzU+LSNCbi1gLT1TRFNQSzxIR0s3UT83MkRANVxtbDNuVkJuQkFBTFxJI21SJ1FDXS5zUiExKT8lZGZsNDJJLGZNUFJdaSo3bTgwdFJYU2Nlal5gX2s6VytYYEwjOkNNP0c5MjBpVUwmTFAvPFY8PzZwZiYwJyQyWiFIK1FuZCpPb0ZKSC4uZilsXElGZFNFVnUjTTMsV0RWYTxqO0sqczJ0QS4qT3NmdD4sZ2Y+NXNoL1pzQyFfWDtjJTQkXUtmO1AuOUJcQjlCJz9YPiIoTVxaIWglJmtrTllsY18+TzcmKD5lOjJTRTxscz9HM2AqRkw6cmlCSGBSPFNbTFsrYC1oMFg2dUchI0RqOVRfTUJKY24wRCZSRDspSFI/WDhuSF87ZkpKWF5VPkNsJilGQzwtbFdeJWkmaj1LJmtQWEVHai1CYm5DTTsxRlZSPi00VCV0VzdLTF06J2FFaSY5dU1XWWpRZVs6O2gmYkEjQGJMPG9OV0pwQyU7YDs7MTczIWFhOEheTVE7XDlEVidvWlYxZ1NTR29mXDc8ZVJJJkxQKjJbMjlPV11CZDFbIjdJSEdkVy81MC9RIzBNQylWRGU2TWU1XS41PVpUSlFZQmJqcDxwbHMqJ1hxXjdwSnFwK1pxSj5kaWF1PW9qJ240Nk45REZjOTY6MkVAKUZLPk84LVZrLDMpQEt0b2NARzRQKmxIZWlUVnQoNCMvP05nT2xpImpnYi1xKy91VWk4XF4pSj5zPzZSZi02TiotQD87WEopazswRjIlSVsyTU5Yckk1aS9wWlEiPFA3RGlcdThKdTpzLzZFKjRjSDI8WVJXdW45YzRqRz9BX05NVDNCQ3BCTTNvVVFMKz09ZkdwNFhQWy9cL2E5MHBqQj9PbCpMM0omYSZBLWk8PCt1YS0uJCNVWyFTIWEvKjhpKUVmYUIzQTtpTSM6XipbVlE7OVclVD85UCRDcDwwaltkXmM3NnJxVDA7JC5LdU1GYztGPkQ5UF11biJcXCpRTlJPI1tRcSV0bj5DaUMnZmRBJi9sZz8oSltxLCFfWUNvXzckMklIL0lTZSlwIy85SipFXWEsNSw9VTRnTm8mQCM7bDJXVWYpQTlRcDwjTl0iI2A3UmtRMjE0WjYhMllQOCRLVWJfRjpsM2M3QmZdN2kicUpHYGUsQmlHW2NdWG1lVygjb2I3THQhSFs1NVc3V3I0Q3RcYVpcUFRIbCJfLkNJSE5xVD8jbDVZUVM+TEZeXXNmXzM2PmBnQT9kWV1mbUdFVkI/X0s0cE9dWiIpY182LlljQ0BtVnQwUGxlOlVyWm48ZCYxajslWUpvOVdIOCdKZ1NxU0AxJCF1QGIzV0IyaS41b1dHIzJWQFUySmBOI0tMaWsnOTZ1aCNWO1FpREQjYVpCMTxFYyQkTiw/S1Q+Kl4hWTMlb0pAQCtSYDsjMzw2JCZNRHVDcHQoSFAmYFFrPS5odEMnVmtdLy5NU2FUIUVBYltvVXJsYF5mT0RMKW8vWWgqX1skbF9QXVJFdCpTRWFKPyhCYWNGUEgnP0tpa1ArJEdIYHFUJEhsXjNmZGVDcktlSzdZOFpMM15EX0ArLmlEVSRybkY0N2tpOV1mY0JtLTkvXlEmImxyTVwrb0xeWiVRNkUsNUJiPWUpP0p1QyVsYUtQdTdNOCc0XCVtM20jNGcrImsoQT40LmEhWGBAJDA2UWNUY2wvMjlSXTdZWzFnal9PXSlOXGRVIVNFaV4+Oyo5SUQocGsrInRCcUphMU5fPk5LbDEzSTRJJEtWS3JzVmgzLHI+TWVOMmBtIVVBYTRiSTNdVj5abmVpV0g+VGo3TEhJS1lxdWEoIjw2Om9AKkk6Si43NyRtdDpQWWxFYUgxLj5GbD1vT1JgMCpSQ01SK18mbys3a0pJMyhCITNHZipWRTxMNWErSGUqJyFlI1VSbmlALDpcNENwOGhvJiZjTE9TX00lNUlEOl5qNClyOWtGZSFHKG04TTk7Y1Q2aFpaNTFmImI+bU0qXWNTSF8qKElaP1djM0FTXjZiUkhFXC5qLENtYD1lQyJcdHM3NT86T3NmJzlRRiZeR08uRWMoTCYhcGZzU2ckNVloSUBuYltCNSk7MU09aSVsXjJlOD90SmtrLkVwJnUmWV0rUFxISzduNjFAXXJwSkg2XT4zKGFRLGVhJjcmZSY9JyVASzxIR1AhOiNiSHE3dSUnUk5ZXDRGTkUmR09tNWw4bDM+U0hgIz8qaUVRZk1ZK2pGSS4oJClrUTI4anRyZlUrPj1yT09kPSpBKkZcbS0+PDk+TkJOVVNDbiNXZkVMVV4nS1ksWkJFRHROPEdmLTUjJGZXQk5wU2deNXAoQnQoMFsyMjEtWS5BY2cpQCY4KEgxSkJETDg3YUlJKiwmT0lmKzhSJ0pQLT1JUkUuYyJKdDc9PCtTajxGXjs8M1s8bTFHTzlAVSswTGRqSUNmMTpLVCpzZEU3LCZgSk0jcytoOmxaaEplNkhBJj46RVBwQj8hOlBdLlc1SG01cTMiaylOVkU/KCFUaidjRVJZWitcVnAzclpyaUZqKyskJj9pYjlLNkpxLm03Nzcsb24lNEA9THQmdXFvJlVGWDdyTmZPXShnJzBvaDZwWCltJkMsNnBcNzFjM0BtOChwLVo+ZSdJKVZPKmpcI0NgZjEpOikhcFtNJEE4SVsyJjRLJForZUdDMVdpbDFESEE2NkdCKXEtMFlCS2tTZWJXRlFXQFEzKyMjMjNcYzhOT0pVMVdVQkFWcXFmOzQxKihBZEJkXUQwUlZgYDFZNHVOVCFLLERCZ0UrLnI3QGZtMmdQVTlOZmhmL0U5MXJDalA+RU4vRSRUcFY4JlxsOipxX0QvZS0/ZD5cVkpCJGRESihzPWx0UTE2cG5VZlpucC5DOEtrTj9XZlsjKEcqXiVlRF0nVVRXaU5iTUtWQ3BcaVZRXCJmUFwqKEBxcCkjM2gsalJKcihWM3MpOi1rZ19wbzlCZ0tUOD1rdUdzT1NmWXIkU3VAbjlRYyZvaWkqKUAiVUNwRUYvU1pZSDI/bVpiKkJvU3NSJispZGJwazUoKjFEOE5hc1praFJNMUdhQUhdLTE2SEtpRzY1LyNaPT5CXjctXz9eQkdVSyInaT9ALV9xZDY7OCVlMFU9ZFtnPyhSJEEiRDZIPVYpO1VVNkoyQGMjalllJ2E/SzdXMGgmMFFlWysrW1A2YDRjRVAmNCpdaENzU0xWZW1KdWRaISlKVCEmXzAkOGc4I19IZD02LSs3K3FbSW5yIU1RYyU3cl8ncCxkQW9lIiNfYXJCMkVLbGJWSDdsQShNT2BIVEE2TlpUQUBUL0BbU1NcWi1mMlxDa0NOQHJNLG0mZCdCSTM9TCpOSUZbQS5HVy8/Tl9gUSVdRzNtdWBGSCYpWjJbUTVvWHQnaFBoWUklODErIW5mMV1wYT9JNzVqWUdcYmJUMWpbamwrWW9ZM3QybGBrOTZOYVt0dC9dXlpKSUFXdWplM0IrUjE4NS4tRlFOVDwjXVJZSD1xYDVoQkskbEgvISlEUHBwPyxGV3A1MU9rRVZwKXJJcnBgaz9PMTM+PzVfYEtUM2xNNjg/M1FARShCaU91SEBGbW0iZFU/bU51LjZsTkk6KDBuQztlQClJXUdSTzJJYThyblxbbTpcSzhMRSleWlchakMycCJPS1ojSUBUcyw+NHRGdEliaCNCUCVZPicib0VILjRraFprLztFZSZPVj89dU4hOSdJOkBbJ2xmJW1xYzkvbDIwL2NPUVxwLHJ1QSpNRENmQWElLDtoU1ZoXiMwQCpkQ3ApJ2JvJXFVJUZpU1pfcWA+PmxwKjZXcjRpWSFCYVpOKCMqRF9tQSddMSYtWHNyV0FaW2RZLXE+TjVUUiI8cGRRUGBuKVZGNVwtbmhuKExJKDZRQUNjby9hTktiOmlmQFRdaXBSJy9wR14yJy5TWEtBTmlDM1BtUCh1ZCslSiZ0VkRaOyclZylHSEBAb0JHZnErIVVKWy1lbS8+JVdZLGQ4K2NBZlJKQW1kSE5lO2dnUyloNURBKnI+KTtqaCgzRy8rIk03Nk5tdWlvZlApUjJVXSlPOk1pUHRQQF4zOy9gcmcoOm9ENEAkUGQ4YkosQ0dqL05cQSNbPidQYz1ALiZDb1hxME9SVV9lISMvcylpQENoNDVucjVBWTEoL0VYcGEzW1ghMHI1V29lb3EpY3VMTj0lSCJ1YD51KDR0TkBqZEdwa0VkOzldIUVDIzVCUEA2bjc9MUtHWFheP2lSXF9RcUdtc1UkJitiRVVCdCxWKXBgQm8nQENIfj5lbmRzdHJlYW0KZW5kb2JqCjEyIDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDEwNzUKPj4Kc3RyZWFtCkdiISNaXy9BIWUmQUA2V2hQa0gwL28rKEZDYGYtX2RLSjImQnJ0aHRePGVWZVopMSdJVXVITzNJWVk0LWEkbkRwZktCPz02cVNYYG9BN14oJl1dRFNoVkg/WlwxJGsqUlkpdDlRSmIrZzcuRChyTVIvJ29eMGQ6SlE9ZSNrYEchK2syXm9eQjlIM2VnWlZoSkhHVFFVLlw1J2lnR1QsVEtjZ2hCRTNsbz4kS1o2bFAlND8qMEg2NSlfL05obithak8zWiJfR3E9TUpqcEJMdDRmPm9vXVFUMGNSamYhQ3QhUmQ+JjRUVFlscFxEXSVCZGshUkVhM0s8WnFBdDlHZzRyU1ElYWwpTE5ObSZLcik3KjFRTHBJUzlEXTQ6XT5wQGMyZHRec1QwTUBRQG1fZm1fK05hTF89cE1mY2FvbXNbIksxQyFgOWY7Rid0JW5rMj5BQk0rSiMtcVpQMiE0MVI+W1YySnMvXylJampYS1NbSk9WL2AzSkdObUhYSW4uZURXcDdwP109YzFUbyJKPFc3RlI8TkFbaT1VN21hQ0osPls4QzlBJjFJbydzMUU3XzFkXGBicSlHWDxkY1o1bk0lVixzaz5BQj4kUlc6USdUXUImYmgub1RGNiFyWSc2IkJsbyRvaiI1a2pIP1IjXEd0UG5bQ0ppNTxQXi4yNjkzIlU2OkhZLUtUOSNTW0lwSFltZCY7UlhuTCV0V1FELys/UTtUP3RqTWdUVGtFRC8qM1M2UU1aPmdUMWxudXFhcjEuXSopRj00TUwlTUIjJjgkSyk5LXBnKCRXWldbLXMwIztmJ29MbV9DPTVwW3M0LVQkYHViQiZtaFdIYScvOFJuM25gWTRmR1NnKVBoPXVnRHNKX0RWamgnSG5DbFw6UzwnLyVDWHNDTUk1aFtmUFZaREJ1I1Q9PTNGI1k4YDMhZSVvL1JOWyNYYy8uYy4mMkEzUW1bI25iRFFTNSZ1YSMsZjo/O28qQE1hRigsQFNiRVlzLlRfRj5OQTs2ZGYxPHFHKWgkZXFZOjhbS2YydCpyZjxRUFhvY2wnVUchITZKLjVST2MvJ0s7clt0RytcUU1AQGYoL2gyKEkvY0g7TjBqMzdeRUgvLFsyKmlMTHMqZ1owLjokRj4nR2pnallWPig6Ul5EKjQ5W1RUQzRFIUVwLU5mK2pNOSI3OyJxWTtnR0ctQ1NtWDFBRCpXWC1PJlclUmxYS1RlcFpeQkhbUkFrc2clIlIxalE3L1tlJW5tXHMlP1goJmJrOmxeT2xBUyVaXGlrWDQxKDY0QTIyTyQwJm89TTpTZiZNIWxqZk9DYDoxW2FmUEVoVClQUi8mTVAuJURzUS5BLiJsXjpnSG51XGhdTys2dWdHRUdMLSFVVz5OQ1BDbCJYQWdyOENSL1U8S2dJUjhncklmXUEmRWdIfj5lbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCAxMwowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwNjEgMDAwMDAgbiAKMDAwMDAwMDExMiAwMDAwMCBuIAowMDAwMDAwMjE5IDAwMDAwIG4gCjAwMDAwMDAzMjcgMDAwMDAgbiAKMDAwMDAwMDUzMCAwMDAwMCBuIAowMDAwMDAwNjQyIDAwMDAwIG4gCjAwMDAwMDA4NjUgMDAwMDAgbiAKMDAwMDAwMTA3MCAwMDAwMCBuIAowMDAwMDAxMTM5IDAwMDAwIG4gCjAwMDAwMDE0NTYgMDAwMDAgbiAKMDAwMDAwMTUyMiAwMDAwMCBuIAowMDAwMDA1MTY0IDAwMDAwIG4gCnRyYWlsZXIKPDwKL0lEIApbPDQyYWIyNTFlNmE2ZDUyNmU1NjYyYjU1MDViZTYyZjM4Pjw0MmFiMjUxZTZhNmQ1MjZlNTY2MmI1NTA1YmU2MmYzOD5dCiUgUmVwb3J0TGFiIGdlbmVyYXRlZCBQREYgZG9jdW1lbnQgLS0gZGlnZXN0IChvcGVuc291cmNlKQoKL0luZm8gOSAwIFIKL1Jvb3QgOCAwIFIKL1NpemUgMTMKPj4Kc3RhcnR4cmVmCjYzMzEKJSVFT0YK";
+  var bin=atob(B64), a=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i);
+  var url=URL.createObjectURL(new Blob([a],{type:"application/pdf"}));
+  document.getElementById("dl").setAttribute("href",url);
+})();
+</script>
 </body>
 </html>
