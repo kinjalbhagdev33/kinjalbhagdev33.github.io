@@ -11,27 +11,23 @@
 <style>
 :root{
   --paper:#FCFCFB; --ink:#1B2430; --muted:#5B6672; --accent:#1F4E5F; --rule:#D9DEE3; --tint:#EEF3F5; --focus:#1F4E5F;
-  --serif:"Source Serif 4", Georgia, "Times New Roman", serif;
-  --sans:"IBM Plex Sans", "Segoe UI", Roboto, Arial, sans-serif;
-  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  --serif:"Source Serif 4", Georgia, serif; --sans:"IBM Plex Sans", "Segoe UI", Arial, sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){ --paper:#12181F; --ink:#E7ECF0; --muted:#9AA7B2; --accent:#7FB8C9; --rule:#2B3640; --tint:#1A232C; --focus:#7FB8C9; color-scheme:dark; }
 }
-html{ scroll-padding-top:env(safe-area-inset-top,0px); }
-*,*::before,*::after{ box-sizing:inherit; }
-body{ margin:0; background:var(--paper); color:var(--ink); font:400 16px/1.6 var(--sans); -webkit-text-size-adjust:100%; }
+*{ box-sizing:border-box; }
+body{ margin:0; background:var(--paper); color:var(--ink); font:400 16px/1.6 var(--sans); }
 .wrap{ max-width:820px; margin:0 auto; padding:56px 24px 72px; }
 a{ color:var(--accent); text-underline-offset:3px; }
-a:focus-visible,button:focus-visible{ outline:3px solid var(--focus); outline-offset:3px; border-radius:2px; }
-header h1{ font:700 clamp(2.4rem,7vw,3.6rem)/1.05 var(--serif); letter-spacing:-.01em; margin:0; }
-header .role{ font:500 1.25rem/1.3 var(--serif); color:var(--accent); margin:.5rem 0 0; }
+a:focus-visible,button:focus-visible{ outline:3px solid var(--focus); outline-offset:3px; }
+h1{ font:700 clamp(2.4rem,7vw,3.6rem)/1.05 var(--serif); margin:0; letter-spacing:-.01em; }
+.role{ font:500 1.25rem/1.3 var(--serif); color:var(--accent); margin:.5rem 0 0; }
 .contact{ list-style:none; padding:0; margin:1.25rem 0 0; display:flex; flex-wrap:wrap; gap:.35rem 1.75rem; color:var(--muted); font-size:.95rem; }
 .contact li{ margin:0; }
-.actions{ margin-top:1.5rem; display:flex; flex-wrap:wrap; align-items:center; gap:.75rem 1rem; }
-.btn{ appearance:none; font:600 .95rem/1 var(--sans); padding:.8rem 1.2rem; border-radius:4px; border:1.5px solid var(--accent); background:var(--accent); color:var(--paper); cursor:pointer; text-decoration:none; display:inline-block; }
-.btn:hover{ filter:brightness(1.1); }
+.actions{ margin-top:1.5rem; }
+.btn{ font:600 .95rem/1 var(--sans); padding:.8rem 1.2rem; border-radius:4px; border:1.5px solid var(--accent); background:var(--accent); color:var(--paper); text-decoration:none; display:inline-block; cursor:pointer; }
 section{ margin-top:3rem; padding-top:1.5rem; border-top:1px solid var(--rule); }
 h2{ font:600 1.5rem/1.2 var(--serif); color:var(--accent); margin:0 0 1rem; }
 .summary{ font-size:1.075rem; max-width:68ch; margin:0; }
@@ -40,120 +36,136 @@ h2{ font:600 1.5rem/1.2 var(--serif); color:var(--accent); margin:0 0 1rem; }
 .when{ color:var(--muted); font-size:.92rem; padding-top:.2rem; }
 .job h3{ font:600 1.15rem/1.3 var(--serif); margin:0; }
 .org{ margin:.1rem 0 .6rem; color:var(--muted); font-size:.95rem; }
-.job ul{ margin:0; padding-left:1.1rem; }
-.job li{ margin:.35rem 0; max-width:70ch; }
-.job li::marker{ color:var(--accent); }
+.job ul,.awards,.edu{ margin:0; padding-left:1.1rem; max-width:70ch; }
+.job li,.awards li,.edu li{ margin:.35rem 0; }
+.job li::marker,.awards li::marker,.edu li::marker{ color:var(--accent); }
 dl.skills{ display:grid; grid-template-columns:10.5rem 1fr; gap:.7rem 2rem; margin:0; }
 dl.skills dt{ font-weight:600; }
-dl.skills dd{ margin:0; color:var(--ink); max-width:70ch; }
-.awards{ margin:0; padding-left:1.1rem; max-width:70ch; }
-.awards li{ margin:.4rem 0; }
-.awards li::marker{ color:var(--accent); }
+dl.skills dd{ margin:0; max-width:70ch; }
 .voices{ list-style:none; margin:0; padding:0; display:grid; gap:1rem; }
 .voices li{ background:var(--tint); border-left:3px solid var(--accent); padding:.9rem 1.1rem; max-width:70ch; }
 .src{ color:var(--muted); font-size:.9rem; margin:.9rem 0 0; }
-.edu{ margin:0; max-width:70ch; }
 @media (max-width:640px){
   .wrap{ padding:36px 20px 56px; }
   .job,dl.skills{ grid-template-columns:1fr; }
-  dl.skills dd{ margin-bottom:.5rem; }
   .when{ order:-1; }
-}
-@media print{
-  :root{ --paper:#fff; --ink:#1B2430; --muted:#4A5560; --accent:#1F4E5F; --rule:#cfd6dc; --tint:#fff; }
-  body{ font-size:10pt; line-height:1.4; }
-  .wrap{ padding:0; max-width:none; }
-  .actions{ display:none; }
-  section{ margin-top:1.1rem; padding-top:.7rem; break-inside:avoid-page; }
-  .job{ break-inside:avoid; padding:.6rem 0; }
 }
 </style>
 </head>
 <body>
-<main class="wrap">
-  <header>
-    <h1>Kinjal Parth Pokar</h1>
-    <p class="role">Lead Automation Engineer</p>
-    <ul class="contact">
-      <li>Ahmedabad, India</li>
-      <li><a href="mailto:kinjalbhagdev33@gmail.com">kinjalbhagdev33@gmail.com</a></li>
-      <li><a href="https://www.linkedin.com/in/kinjal-bhagdev-5238a3b0" rel="noopener noreferrer">linkedin.com/in/kinjal-bhagdev-5238a3b0</a></li>
-    </ul>
-    <div class="actions">
-      <a class="btn" id="dl" download="Kinjal_Parth_Pokar_Lead_QA_Engineer_Resume.pdf" href="#">Download PDF</a>
-    </div>
-  </header>
+  <main class="wrap">
+    <header>
+      <h1>Kinjal Parth Pokar</h1>
+      <p class="role">Lead Automation Engineer</p>
+      <ul class="contact">
+        <li>Ahmedabad, India</li>
+        <li><a href="mailto:kinjalbhagdev33@gmail.com">kinjalbhagdev33@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/kinjal-bhagdev-5238a3b0" rel="noopener noreferrer">linkedin.com/in/kinjal-bhagdev-5238a3b0</a></li>
+      </ul>
+      <div class="actions"><a class="btn" id="dl" download="Kinjal_Parth_Pokar_Lead_Automation_Engineer_Resume.pdf" href="#">Download PDF</a></div>
+    </header>
 
-  <section aria-labelledby="h-sum">
-    <h2 id="h-sum">Summary</h2>
-    <p class="summary">Automation-focused QA engineer with 10 years in software testing, now leading test automation on Thomson Reuters’ legal products. Builds and stabilises Playwright automation in TypeScript on a Page Object Model framework, owns functional, regression and API testing, and reviews teammates’ automation as a code owner. Drives AI into everyday QA — Claude Code and GitHub Copilot over Azure DevOps and GitHub MCPs — and built tooling that feeds automation results straight into test plans. Recognised with Star of the Squad and an Innovation Trail Blazer award, and known on the team for thorough testing, early and clear issue reporting, and sharing automation knowledge widely.</p>
-  </section>
+    <section><h2>Summary</h2><p class="summary">Automation-focused QA engineer with 10 years in software testing, now leading test automation at enterprise scale. Builds and stabilises Playwright automation in TypeScript on a Page Object Model framework, owns functional, regression and API testing, and reviews teammates’ automation as a code owner. Drives AI into everyday QA — Claude Code and GitHub Copilot over Azure DevOps and GitHub MCPs — and builds tooling that feeds automation results straight into test plans. Known for thorough testing, early and clear issue reporting, and sharing automation knowledge across the team.</p></section>
 
-  <section aria-labelledby="h-exp">
-    <h2 id="h-exp">Experience</h2>
-    <article class="job">
-  <div class="when">Jul 2024 – Present</div>
-  <div class="what">
-    <h3>Senior QA Engineer</h3>
-    <p class="org">Thomson Reuters Pvt. Ltd., Ahmedabad</p>
-    <ul><li>Own functional, regression and API testing across Thomson Reuters legal products — HighQ, CoCounsel, Legal Tracker, Dataviz and iSheets — writing Playwright automation in TypeScript on a Page Object Model framework, which I extended to cover API-layer testing with Postman and Swagger.</li><li>Shipped 43 merged pull requests and reviewed 93 as a code owner (~7–8 a week), focusing reviews on locator strict-mode, wait and race handling, WijMo grids and shadow-DOM patterns to catch issues before merge.</li><li>Stabilised the automation suite: brought the fast-changing AI and Dataviz suites to 80–90% pass stability, fixed 80+ regression cases, and cleared the flaky-test mismatch list to zero by fixing root causes — debugging with the Playwright Trace Viewer and UI mode — instead of rerunning.</li><li>Created GitHub Actions workflows (with AI assistance) that run the suites on a schedule or on demand, and built a tool using Claude that writes automation results from GitHub jobs straight into the Azure DevOps test plan, replacing manual pass/fail updates.</li><li>On the Release Validation Testing team, validated every monthly maintenance release (~2 days) and ran post-sprint validation (~3 days), owned release setup, and gave QA sign-off with no major defects missed afterward — supporting a team cut in the release-testing cycle from 7 days to 4.</li><li>Embedded AI in daily QA with Claude Code, GitHub Copilot and Cline over Azure DevOps and GitHub MCPs (about half of merged PRs were AI-assisted), and worked shift-left — joining grooming and design early and writing tests before features were fully built.</li><li>Ran Playwright knowledge-transfer sessions, onboarded developers and QA engineers, and documented Legal Tracker functionality for the team.</li></ul>
-  </div>
-</article>
-<article class="job">
-  <div class="when">Aug 2022 – Jul 2024</div>
-  <div class="what">
-    <h3>Senior QA Engineer</h3>
-    <p class="org">Assetrak Solutions Pvt. Ltd., Rajkot</p>
-    <ul><li>Led QA for a scrum team: managed the team, sprint building and planning, and the Jira dashboard.</li><li>Analysed new features and wrote test scenarios; ran functional and regression testing of the web application.</li><li>Documented defects, drafted release notes and owned product quality through each release.</li></ul>
-  </div>
-</article>
-<article class="job">
-  <div class="when">Jul 2018 – Jul 2022</div>
-  <div class="what">
-    <h3>QA Engineer</h3>
-    <p class="org">Prolix Technikos, Rajkot</p>
-    <ul><li>Wrote and ran Selenium automation for a web application using PHPUnit.</li><li>Performed functional and regression testing of the web application.</li></ul>
-  </div>
-</article>
-<article class="job">
-  <div class="when">Dec 2016 – Jul 2018</div>
-  <div class="what">
-    <h3>Junior Software Engineer</h3>
-    <p class="org">HighQ Solutions Pvt. Ltd., Ahmedabad</p>
-    <ul><li>Wrote and ran automation tests for an iOS application using Appium and Selenium WebDriver.</li><li>Performed functional and regression testing of the iOS application.</li></ul>
-  </div>
-</article>
+    <section>
+      <h2>Experience</h2>
+      <article class="job">
+        <div class="when">Jul 2024 – Present</div>
+        <div class="what">
+          <h3>Senior QA Engineer</h3>
+          <p class="org">Thomson Reuters Pvt. Ltd., Ahmedabad</p>
+          <ul>
+          <li>Own functional, regression and API testing for enterprise web products, writing Playwright automation in TypeScript on a Page Object Model framework that I extended to cover API-layer testing with Postman and Swagger.</li>
+          <li>Review teammates’ automation as a code owner, focusing on locator strict-mode, wait and race handling, grid components and shadow-DOM patterns to catch issues before merge.</li>
+          <li>Stabilise the automation suite by fixing the root causes of flaky tests — debugging with the Playwright Trace Viewer and UI mode rather than rerunning — and keep scripts in sync with UI and functional changes.</li>
+          <li>Create GitHub Actions workflows (with AI assistance) that run the suites on a schedule or on demand, and build tooling that writes automation results from CI jobs straight into the test management system, replacing manual updates.</li>
+          <li>Validate maintenance and feature releases as part of the release-validation team, own the release-testing setup, and give QA sign-off — helping keep the release-testing cycle fast and lean.</li>
+          <li>Embed AI across daily QA with Claude Code, GitHub Copilot and Cline over Azure DevOps and GitHub MCPs, and work shift-left — joining grooming and design early and writing tests before features are fully built.</li>
+          <li>Run Playwright knowledge-transfer sessions, onboard developers and QA engineers, and mentor the team on automation best practices.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job">
+        <div class="when">Aug 2022 – Jul 2024</div>
+        <div class="what">
+          <h3>Senior QA Engineer</h3>
+          <p class="org">Assetrak Solutions Pvt. Ltd., Rajkot</p>
+          <ul>
+          <li>Led QA for a scrum team: managed the team, sprint building and planning, and the Jira dashboard.</li>
+          <li>Analysed new features and wrote test scenarios; ran functional and regression testing of the web application.</li>
+          <li>Documented defects, drafted release notes and owned product quality through each release.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job">
+        <div class="when">Jul 2018 – Jul 2022</div>
+        <div class="what">
+          <h3>QA Engineer</h3>
+          <p class="org">Prolix Technikos, Rajkot</p>
+          <ul>
+          <li>Wrote and ran Selenium automation for a web application using PHPUnit.</li>
+          <li>Performed functional and regression testing of the web application.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job">
+        <div class="when">Dec 2016 – Jul 2018</div>
+        <div class="what">
+          <h3>Junior Software Engineer</h3>
+          <p class="org">HighQ Solutions Pvt. Ltd., Ahmedabad</p>
+          <ul>
+          <li>Wrote and ran automation tests for an iOS application using Appium and Selenium WebDriver.</li>
+          <li>Performed functional and regression testing of the iOS application.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
 
-  </section>
+    <section>
+      <h2>Skills</h2>
+      <dl class="skills">
+        <dt>Test automation</dt><dd>Playwright (TypeScript), Selenium (Java, PHPUnit), Appium (iOS), TestNG, Page Object Model, Trace Viewer and UI mode</dd>
+        <dt>API testing</dt><dd>Postman, Swagger, API-layer test automation</dd>
+        <dt>Languages</dt><dd>TypeScript, JavaScript, Java; PHP and SQL (basic); HTML, CSS, Bootstrap (basic)</dd>
+        <dt>CI and AI tooling</dt><dd>GitHub Actions, Azure DevOps, GitHub and ADO MCPs, Claude Code, GitHub Copilot, Cline, Drill4J</dd>
+        <dt>QA leadership</dt><dd>Test planning and traceability, release validation and sign-off, code-owner PR reviews, shift-left and risk-based testing, mentoring and KT</dd>
+        <dt>Process and delivery</dt><dd>Agile and Scrum, SDLC and STLC, Jira, GitHub, cross-browser and parallel execution</dd>
+      </dl>
+    </section>
 
-  <section aria-labelledby="h-skills">
-    <h2 id="h-skills">Skills</h2>
-    <dl class="skills"><dt>Test automation</dt><dd>Playwright (TypeScript), Selenium (Java, PHPUnit), Appium (iOS), TestNG, Page Object Model, Trace Viewer and UI mode</dd><dt>API testing</dt><dd>Postman, Swagger, API-layer test automation</dd><dt>Languages</dt><dd>TypeScript, JavaScript, Java; PHP and SQL (basic); HTML, CSS, Bootstrap (basic)</dd><dt>CI and AI tooling</dt><dd>GitHub Actions, Azure DevOps, GitHub and ADO MCPs, Claude Code, GitHub Copilot, Cline, Drill4J</dd><dt>QA leadership</dt><dd>Test planning and traceability, release validation and sign-off, code-owner PR reviews, shift-left and risk-based testing, mentoring and KT</dd><dt>Process and delivery</dt><dd>Agile and Scrum, SDLC and STLC, Jira, GitHub, cross-browser and parallel execution</dd></dl>
-  </section>
+    <section>
+      <h2>Awards &amp; recognition</h2>
+      <ul class="awards">
+        <li>Star of the Squad — recognised for sprint contributions.</li>
+        <li>Innovation Trail Blazer Award — 2025 Hall of Fame.</li>
+        <li>Winner, Snowflake Data Hackathon (team).</li>
+        <li>Context Center (AI tool) — 3rd place, in-office hackathon.</li>
+      </ul>
+    </section>
 
-  <section aria-labelledby="h-aw">
-    <h2 id="h-aw">Awards &amp; recognition</h2>
-    <ul class="awards"><li>Star of the Squad — May 2026, for sprint contributions (Thomson Reuters).</li><li>H2 Innovation Trail Blazer Award — HighQ MCP Mission Team, 2025 Hall of Fame.</li><li>Winner, Snowflake Data Hackathon (team).</li><li>Context Center (AI tool) — 3rd place, in-office hackathon.</li></ul>
-  </section>
+    <section>
+      <h2>Colleague feedback</h2>
+      <ul class="voices">
+        <li>Thorough test design and full dedication to each scenario, so very little slips past. Raises issues early and clearly, and shares automation and Playwright knowledge that strengthens the whole team.</li>
+        <li>Strong ownership and quick learning. Uses AI tools to speed up problem solving and reduce risk before it reaches delivery, and fosters a collaborative team culture.</li>
+      </ul>
+      <p class="src">Summarised from recent peer feedback.</p>
+    </section>
 
-  <section aria-labelledby="h-fb">
-    <h2 id="h-fb">Colleague feedback</h2>
-    <ul class="voices"><li>Thorough test design and full dedication to each scenario, so very little slips past. Raises issues early and clearly, and shares automation and Playwright knowledge that strengthens the whole team.</li><li>Strong ownership and quick learning. Uses AI tools to speed up problem solving and reduce risk before it reaches delivery, and fosters a collaborative team culture.</li></ul>
-    <p class="src">Summarised from peer feedback in the Thomson Reuters 2026 year-end review.</p>
-  </section>
-
-  <section aria-labelledby="h-edu">
-    <h2 id="h-edu">Education</h2>
-    <p class="edu">BE (Information Technology), GTU. B. H. Gardi College of Engineering &amp; Technology, Rajkot, 2017. CPI 8.50</p>
-  </section>
-</main>
+    <section>
+      <h2>Education</h2>
+      <ul class="edu">
+        <li>BE (Information Technology), GTU — B. H. Gardi College of Engineering &amp; Technology, Rajkot, 2017. CPI 8.50.</li>
+        <li>HSC (GSHSEB) — V. J. Modi High School, Rajkot, 2013. 81.53%.</li>
+        <li>SSC (GSEB) — V. J. Modi High School, Rajkot, 2011. 91.20%.</li>
+      </ul>
+    </section>
+  </main>
 <script>
 (function(){
-  var B64="JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNSAwIFIKPj4KZW5kb2JqCjIgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YxIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKMyAwIG9iago8PAovQmFzZUZvbnQgL1RpbWVzLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQSA8PAovUyAvVVJJIC9UeXBlIC9BY3Rpb24gL1VSSSAoaHR0cHM6Ly93d3cubGlua2VkaW4uY29tL2luL2tpbmphbC1iaGFnZGV2LTUyMzhhM2IwKQo+PiAvQm9yZGVyIFsgMCAwIDAgXSAvUmVjdCBbIDUxLjM1NDMzIDc0My42NDMzIDIxMC44MDE1IDc1NS42NDMzIF0gL1N1YnR5cGUgL0xpbmsgL1R5cGUgL0Fubm90Cj4+CmVuZG9iago1IDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YzIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNiAwIG9iago8PAovQW5ub3RzIFsgNCAwIFIgXSAvQ29udGVudHMgMTEgMCBSIC9NZWRpYUJveCBbIDAgMCA1OTUuMjc1NiA4NDEuODg5OCBdIC9QYXJlbnQgMTAgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIAogIC9UcmFucyA8PAoKPj4gL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjcgMCBvYmoKPDwKL0NvbnRlbnRzIDEyIDAgUiAvTWVkaWFCb3ggWyAwIDAgNTk1LjI3NTYgODQxLjg4OTggXSAvUGFyZW50IDEwIDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago4IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgMTAgMCBSIC9UeXBlIC9DYXRhbG9nCj4+CmVuZG9iago5IDAgb2JqCjw8Ci9BdXRob3IgKEtpbmphbCBQYXJ0aCBQb2thcikgL0NyZWF0aW9uRGF0ZSAoRDoyMDI2MTIzMTEwNDIwOCswMCcwMCcpIC9DcmVhdG9yIChcKHVuc3BlY2lmaWVkXCkpIC9LZXl3b3JkcyAoKSAvTW9kRGF0ZSAoRDoyMDI2MTIzMTEwNDIwOCswMCcwMCcpIC9Qcm9kdWNlciAoUmVwb3J0TGFiIFBERiBMaWJyYXJ5IC0gXChvcGVuc291cmNlXCkpIAogIC9TdWJqZWN0IChcKHVuc3BlY2lmaWVkXCkpIC9UaXRsZSAoS2luamFsIFBhcnRoIFBva2FyIC0gTGVhZCBBdXRvbWF0aW9uIEVuZ2luZWVyKSAvVHJhcHBlZCAvRmFsc2UKPj4KZW5kb2JqCjEwIDAgb2JqCjw8Ci9Db3VudCAyIC9LaWRzIFsgNiAwIFIgNyAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjExIDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDM0OTcKPj4Kc3RyZWFtCkdiIVNuPkJBTGomcTgwMWthL0NxXTBcZUIvZ2k7Rmx0a1okQjEhKT9vQVoqJilJU05OJjwtZjlGX1pGJ0cwZkIsJTVwZSonJWBGSmk/RSFJVl87RCxoMUdlTXIsX04xaTxuTW4iQ0QjTCFRVG85JGxuMHVAPClbWC1kT3RARixFJF1hN11TbG86WF1aRD5iZWRpRlVkLiJUPyVCW2M5R0VZRF1VWmFVOTVeNUpvQEw4ck8iPSdvSHRIZUtXZSEiTE5Vb2FVTy86YDZySCYsSXFATEYtdGF1alI0QWssUTheSGhzS21TR0ZiQmchOEIkcm45VCExJis3TS9TVyppYDhWYzBPMlJPJF1TNCwtVTFWJHRfTzlyUXBqcyZkXixZYGtfUEpdPF4/OjM3a0hlOXQ4Nk8oPFQ+NHE4SC4+OlFAcWNzYFoiMUlbbTNXWCgkPi9TPTo3cjY8bCRTSVQ1MEVBNF1sVkkqUllnZXUvMCVgO0cpcGVFRUkpU0tpTE43T1MyTE9bTCRzSUo/VHQ4b00uaS02aTdqOSw4MDE+QkpCXCJlOENCcSNvQkFVIjpKbU1ia3BNN0hnWWYxdEc0Z1kjbGkiIipySUY9MF9IWyhrWj0pWFpWSEFOQzMiKkFgJzJwbTBuYF5lWSQzOkRAb148OGNiNE1DIV5oWGlkN1hdVy9dR1oubypaWzpUIjRsKSxdVzMrbilKZldVJVkhXVpdUEA6Vj0iPFdFN01eWD1eXnNtQmNZaUA5Nys7LkxrUT5LZEkrbGIkY2FrVko5REJbIk5eXnA5N0AhK0JjXldBZ0YnWVtvRDRRRUVQRnRuXFw1JWVsR2dYXEVOOycnPmxMMChwQSw2XVdUNVw0YV1AXEw7YDs5WDQ8PDZRLyo5Oz0sJ2gzc0RCPDMua2dgIjM0OionUiY3R2FRPG8pPVxQVS45bD5FOVU/TzlENShGKC1RdFh0QF1MLTZucC9CQ1UsPk8zRS0rdEdOUDdzWjdlIU9zMCxdJ0IwQmsmRjFoIT07S0lEbWxuQzMzYTwsPkQiaTw6XiE4YDFQWm1OVChhX3JBIWMzL15xIkdHIWg9UG5rWTBOUUJ1PTt1RChyQFlvSEtrQCInQjdxODFfYyVpXF05UUFQWVpdUiNEZD9kY2c+UiRVXFoxYyVkQU1FLzc5TmVFUVMnOW5kVGsuMCJOTiYyPFhrJykiPWI6UCRpaDtraUptcSVDSiIzYlhqOidaJTBgSVJlaS9wXiErSUZFcEBvZjVbVStzPDxmaU0uQUA+JSVnSDpuWVcqPSkzalIxTnNjYD1GX2hxMFolQlxsJlJoL0RmVj02T110L0tNamcjaDpGRWE/KHIpY1YyW0JWN3JpJltAL3QqSUhAQk0hT0EpZ2hRVjlXLF82OlZUR3ErJU9udFU3KFRUQyokSSt0ZGFHNF0+ajdHIWwkTko7ZCtacFEvJkhgRXJFWTM/aC5pSkJmOT9uZG5TYi49Lj4wXFUlcT5cO0InLnEyNChQVztdYDonQ0hvL2ZiXGUlRCVBRipQXkouX3JDVStpcTFNWmh0REY2KElEbipkIUQmIWktKT0tP2whbG5LXiQ9Oi5NXlw3MmNrPFI0O0xVVjBMMSRyJ1Bkcy9ZM2YzVFUjRmhmRE02VEtlKkNeUjsiQT5nRzRsKnFgcV4uNEthbVssai88MjY5VmtYMkBSPl0qUFtKQDRrOkhiVzdnZnBwOV1oMmtcRi0zLSRkZyklQFVOMk1JRWpVViZSVnBzMGpcZypZKDQ8aktnJCFmRFxqVSZeXWozXCksREhwWT1xdEhLRWI0QihNc2s/biZrJDRMYDhwTlhkSEI0R2cjNWpgOjhUcCxldGhtKmQwVE1LQWBYZV1kYDBSZSZNaiQ/REE2XyVvdGZgajFCRlRhNjxFSDNHci5cYXI9WSpHZGYxQD5kc15lVVs3NClmMz9PZWY/WiVxLzptLmdlal00Jy80NV5IVkk0Kk1ARmVjRCRGVDMvOU9wVSokVFRkLT8qJlZUUElQbGtAQGlAXmlcK0NaXCpgYnRtcFhIciRvdEVAPUowVkVGSyRrcCREbmZEIzwvLDRfKkBwbGhhI25uUV4kTm5qQCRSQTI/STdJLDMtR1M8Ki4xOD9fJnA6WzZxPVlTPy5lNEpyRWFtUStnVltYNT4oXSU2QXUrLms0UWlXLC42XCc0NFI0XlttTFJlMGVjdFtCLXQvKCtSUjxbYlM4SlhdbCs+ZF83dSNNLyopbEgzciVAWGZMSkosJWgzYjo2XEpORy9VPFNIc1dXZC9RWlMxVjhHXVZgSUI5PztfQSEwJF9SSlRDUFlBaWU2c050ODlwWE8jcWdGWmoxQSc9UzNLMFdUOzxOcUE0Plg4KU87KkxMczlDYzhUaWs7MkJzbE1KJ2Elbi8/WVRhQXF0IUZgW2xNPzssTiNUKnAjKydERyI4KCo1U15hQCJvVVVibW0lO0RJcl1zTSFAdEhNInM/UjMockE1ZUZaNCpta0A6M0FXTlxRQkhcaXM8PGNldCQzQVgoVnQsRG5HcWhbZD1RdHBOLDlrWzkzN1NKMEcpOChvXGAvdUAkOkM5JCt0Q1pSOy8xcGU+LUtedGQvQ08zXmg/TkwiZDMzWVxKJE11akQkTkE9VGY+aCJtZDZEM289PVkhYytsO0Q3KWg7Pmduc3VtNVdvZisqbC1JPis4XE41NDk2NGxQPjpIZV5CPWZxOl5NQ1M4QzR0NjcoYmM+TCRoLUAyIkpJaC1gSzpJKWAvSCw2QUVVWW8vLUwwbW8xWi5VTyJRUzpWL249PVZrS2IoTWRvTTctKSRcUXI3bUUvLjgiX1EwVCIsWk87MExdam5HWVdHVz8mbWhjPTQ8aldxPjxwdTRMaXJIaWMuX0NcWFA1PEszVENPayw8ciUjQ1UnaixqIj1GcjZbWXNKV2k1UWIvJlcqXU50M250IyIqVyc1c1dVKWM+XWVuQFs9RTM1MEptNERrbk0nYEw4QD45KUI6ak5Bcz8xZTl0S0FmSjYvRU1NYU1gNEA8Q1M/MWdlXSUsJllHITczMCRtSj1sJ29vaWNePS4iPURSVGFqKEQxb2VwYy1UaD8nTjsqLjE3OmJZJjVNclJuNXVpTTYnTHNbX2otdE83UydJWWZRdUpoSGZWXm1BUExwYU4jMWxmbChxMDEuZVkxRSImbTQ+KXRjPiZfLXJzKDJgYT9vNig5SzgvRT5NYmBoMWJCP0VvdXJiXk4vQ01ZSm5DcGYwNzZiaWRLOFx1JER1SGRgPlpwWzxSQCpWRVwjLXBsTSZecVVYLU50MzZhYyc0PldSQWBjSVlCMmMoN1AnLDgkZ01HYFY1XE1TNl9ZM1ZMZykuVDBTby5GLVc1W1FXdG1iXjouXkA9bWpMTCJwJUI4NFk0Jj09LUBCI2BDQjsuKTFVQy9pKWZnWDM4RyxsZUpmNXFtW11aQHVBW3NCPkdbIT84W1UtdXVlLmdqRUElQDVlRD0vJmtlcDM3SSJdO05JOHI5QG4+VVBZOkA2aF9dTUNBYVdjNC1eYSRUIWgoJS9aT1JUcCNvNldOdGs1XEBQdExPYlEoQD5rXyc7UGZkKlU1cVgnLichW1xkcnJ1JVhhN19UOlZVTSgkM1cyKWRGbUhtI2hWQVxlV0pnNSpGV0o0XHBjaUlULXAqJjk3VydDXTljSUIuIVNMW0tEdSleOV1jSSc2TGY6Z09sUSlVbnItQmxQR2AoNlxAOks4JS4tUHNOMUZdZl5yS1UoQT8qOVVGXDMtRmIxTEVwbEltMDpzXF5QdTlCNlA3QkU2Xmc7SlNsLClTOjhfXHA/bUFIImU3bUpLX2ErXSQ4ZHEnb09vLUUmZUgvKSM7QlBxPz5JS1BfMDYyLVREMkJYQEBmNFZHUF0/TUQ4NHBfaGdsM0ZiXUpeS0hHJ1kqJilScT8pc0kqTV5EMGsuMydMWl0ubD9oJUEmKTEvUydfS2RoPks1b1dwSzMxWjJcQTcjNkA/RjdOaDJIXWcyWEgiUEleV0lVQzpUQlwwRmxvZ29lQDYpbj4tRFM5TyFBc0w+c1hxYHM6aDgzOWVjYThVW15UbTN1NF4jQCFZPj1dV05qOCYoZl44X1NJazNyRyVlKE10bmRlOFQ/dDQ4IkFzTU9rZXVeYTo7ciQ4XStMJlZjJEpvOU85OiFlQ29bV0lnV0QpZ2FFcG9Ia05cQ2hoVzEqMF47TGZYUHJITzBtMi5dQzVmP1tnQGdXQj1jJGRRYiUkWFFEbWQ7WE0+P2JhV2w1L1BMPFJJJi5mLU9oYE8/XWRIZVxmWyNgZjYkbTsra0dONlpQbyRCJUY3OSZxNThBbStPcjVHPC9aM18nP0MqYXFoUyM5JmBGMz0wKUAiMjpYcWU1KzFAZ1U0PThdVGImYG9GKjBhdDo6PV0vSWZhS2ciI1A+UUIxJV9zSWFgI3Eoci9SciZvM0pDVy1IPnJLX2FDLGBEMl9AMmY5RiU6VS07aFpWPi9wcXBYbjtJNy5BK0YyVDAnMmJjPjVfMCNySDg9J1BcOjYjXGUiWiFoJE0pSjozMVNtUyhXY11jTy45K1J1RCtAU1pIJWtRR2A8LFBdNS9fMklhRVFocU4/Wy5xW2AoSXBBaVMiNTI7XVNHM34+ZW5kc3RyZWFtCmVuZG9iagoxMiAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCAxMDc1Cj4+CnN0cmVhbQpHYiEjWl8vQSFlJkFANldoUGtIMC9vKyhGQ2BmLV9kS0oyJkJydGh0XjxlVmVaKTEnSVV1SE8zSVlZNC1hJG5EcGZLQj89NnFTWGBvQTdeKCZdXURTaFZIP1pcMSRrKlJZKXQ5UUpiK2c3LkQock1SLydvXjBkOkpRPWUja2BHIStrMl5vXkI5SDNlZ1pWaEpIR1RRVS5cNSdpZ0dULFRLY2doQkUzbG8+JEtaNmxQJTQ/KjBINjUpXy9OaG4rYWpPM1oiX0dxPU1KanBCTHQ0Zj5vb11RVDBjUmpmIUN0IVJkPiY0VFRZbHBcRF0lQmRrIVJFYTNLPFpxQXQ5R2c0clNRJWFsKUxOTm0mS3IpNyoxUUxwSVM5RF00Ol0+cEBjMmR0XnNUME1AUUBtX2ZtXytOYUxfPXBNZmNhb21zWyJLMUMhYDlmO0YndCVuazI+QUJNK0ojLXFaUDIhNDFSPltWMkpzL18pSWpqWEtTW0pPVi9gM0pHTm1IWEluLmVEV3A3cD9dPWMxVG8iSjxXN0ZSPE5BW2k9VTdtYUNKLD5bOEM5QSYxSW8nczFFN18xZFxgYnEpR1g8ZGNaNW5NJVYsc2s+QUI+JFJXOlEnVF1CJmJoLm9URjYhclknNiJCbG8kb2oiNWtqSD9SI1xHdFBuW0NKaTU8UF4uMjY5MyJVNjpIWS1LVDkjU1tJcEhZbWQmO1JYbkwldFdRRC8rP1E7VD90ak1nVFRrRUQvKjNTNlFNWj5nVDFsbnVxYXIxLl0qKUY9NE1MJU1CIyY4JEspOS1wZygkV1pXWy1zMCM7ZidvTG1fQz01cFtzNC1UJGB1YkImbWhXSGEnLzhSbjNuYFk0ZkdTZylQaD11Z0RzSl9EVmpoJ0huQ2xcOlM8Jy8lQ1hzQ01JNWhbZlBWWkRCdSNUPT0zRiNZOGAzIWUlby9STlsjWGMvLmMuJjJBM1FtWyNuYkRRUzUmdWEjLGY6PztvKkBNYUYoLEBTYkVZcy5UX0Y+TkE7NmRmMTxxRyloJGVxWTo4W0tmMnQqcmY8UVBYb2NsJ1VHISE2Si41Uk9jLydLO3JbdEcrXFFNQEBmKC9oMihJL2NIO04wajM3XkVILyxbMippTExzKmdaMC46JEY+J0dqZ2pZVj4oOlJeRCo0OVtUVEM0RSFFcC1OZitqTTkiNzsicVk7Z0dHLUNTbVgxQUQqV1gtTyZXJVJsWEtUZXBaXkJIW1JBa3NnJSJSMWpRNy9bZSVubVxzJT9YKCZiazpsXk9sQVMlWlxpa1g0MSg2NEEyMk8kMCZvPU06U2YmTSFsamZPQ2A6MVthZlBFaFQpUFIvJk1QLiVEc1EuQS4ibF46Z0hudVxoXU8rNnVnR0VHTC0hVVc+TkNQQ2wiWEFncjhDUi9VPEtnSVI4Z3JJZl1BJkVnSH4+ZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgMTMKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDYxIDAwMDAwIG4gCjAwMDAwMDAxMTIgMDAwMDAgbiAKMDAwMDAwMDIxOSAwMDAwMCBuIAowMDAwMDAwMzI3IDAwMDAwIG4gCjAwMDAwMDA1MzAgMDAwMDAgbiAKMDAwMDAwMDY0MiAwMDAwMCBuIAowMDAwMDAwODY1IDAwMDAwIG4gCjAwMDAwMDEwNzAgMDAwMDAgbiAKMDAwMDAwMTEzOSAwMDAwMCBuIAowMDAwMDAxNDU2IDAwMDAwIG4gCjAwMDAwMDE1MjIgMDAwMDAgbiAKMDAwMDAwNTExMSAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9JRCAKWzw4NjU1ZmNmNDZhNjc3Zjg5MTYyMDc4MmViYjRjOTgwNj48ODY1NWZjZjQ2YTY3N2Y4OTE2MjA3ODJlYmI0Yzk4MDY+XQolIFJlcG9ydExhYiBnZW5lcmF0ZWQgUERGIGRvY3VtZW50IC0tIGRpZ2VzdCAob3BlbnNvdXJjZSkKCi9JbmZvIDkgMCBSCi9Sb290IDggMCBSCi9TaXplIDEzCj4+CnN0YXJ0eHJlZgo2Mjc4CiUlRU9GCg==";
-  var bin=atob(B64), a=new Uint8Array(bin.length);
-  for(var i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i);
-  var url=URL.createObjectURL(new Blob([a],{type:"application/pdf"}));
-  document.getElementById("dl").setAttribute("href",url);
+  var B="JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNSAwIFIKPj4KZW5kb2JqCjIgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YxIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKMyAwIG9iago8PAovQmFzZUZvbnQgL1RpbWVzLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQSA8PAovUyAvVVJJIC9UeXBlIC9BY3Rpb24gL1VSSSAoaHR0cHM6Ly93d3cubGlua2VkaW4uY29tL2luL2tpbmphbC1iaGFnZGV2LTUyMzhhM2IwKQo+PiAvQm9yZGVyIFsgMCAwIDAgXSAvUmVjdCBbIDUxLjM1NDMzIDc0My42NDMzIDIxMC44MDE1IDc1NS42NDMzIF0gL1N1YnR5cGUgL0xpbmsgL1R5cGUgL0Fubm90Cj4+CmVuZG9iago1IDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YzIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNiAwIG9iago8PAovQW5ub3RzIFsgNCAwIFIgXSAvQ29udGVudHMgMTEgMCBSIC9NZWRpYUJveCBbIDAgMCA1OTUuMjc1NiA4NDEuODg5OCBdIC9QYXJlbnQgMTAgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIAogIC9UcmFucyA8PAoKPj4gL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjcgMCBvYmoKPDwKL0NvbnRlbnRzIDEyIDAgUiAvTWVkaWFCb3ggWyAwIDAgNTk1LjI3NTYgODQxLjg4OTggXSAvUGFyZW50IDEwIDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago4IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgMTAgMCBSIC9UeXBlIC9DYXRhbG9nCj4+CmVuZG9iago5IDAgb2JqCjw8Ci9BdXRob3IgKEtpbmphbCBQYXJ0aCBQb2thcikgL0NyZWF0aW9uRGF0ZSAoRDoyMDI2MTIzMTEwNTMzMSswMCcwMCcpIC9DcmVhdG9yIChcKHVuc3BlY2lmaWVkXCkpIC9LZXl3b3JkcyAoKSAvTW9kRGF0ZSAoRDoyMDI2MTIzMTEwNTMzMSswMCcwMCcpIC9Qcm9kdWNlciAoUmVwb3J0TGFiIFBERiBMaWJyYXJ5IC0gXChvcGVuc291cmNlXCkpIAogIC9TdWJqZWN0IChcKHVuc3BlY2lmaWVkXCkpIC9UaXRsZSAoS2luamFsIFBhcnRoIFBva2FyIC0gTGVhZCBBdXRvbWF0aW9uIEVuZ2luZWVyKSAvVHJhcHBlZCAvRmFsc2UKPj4KZW5kb2JqCjEwIDAgb2JqCjw8Ci9Db3VudCAyIC9LaWRzIFsgNiAwIFIgNyAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjExIDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDMzOTQKPj4Kc3RyZWFtCkdiIVNuPyRHIWInIylccVImYEFcTylfRmFxOk9PVC0lNE9EbCVUdU1wNGFNcCRXJlJELyhsKVlCN0tpPixobltoJnVXdWQzST8nSSInRi01VCRdW2wrWltvZEl1YUxtPTlINCpebWRQLkUqU2RTXy5oWUBRc0BRK2FrPXVyLVFoUzdbY2IrXyYlWHBVZWZUSyQ1LjcjSmhzN2dcNClOJSZHNDcvNm82XystMVJ1b0NgSFgoPlVCaFpAL10uMUdKQXJyUHJ1X280TGUqamRpW1o0dUBJYUxJSW9pcWppNGhZTTQyIWZRWTJhYSZAIWZGKj9KImwpcjxNbWpCOzVKW2RTWlhlMTo3VkRQXzphMztTRkosaiJcMy0oRylHalE2cSdbYWwqOTc9JkYpXiYpMStcLik8JG88XiInbVBlb0BAXW9FPjIhUEAxVVtYPklzQkZMMkIpTmtzRS9cJGEsN0tCZkFOSVJFXiElWCZpQ2U1QmNeJUskZjAlUFxFRy8yXWVRSTBsKSFSUTJwKCJMUTQpQS5tLzFoPGoocmVBQzFOK1U9PltBTkQ9NGxYXmkyPiRIZV09NjdpJFFDKCxGXzpBMWhzRFhONGYrZUlnVm0jIkkvUyIibFJDRTNtXEA8U1w7MW5nMEtxTl5tZG88LGYzTjMnYTQjdDdrWENRPW9wVV4oZHUzTWReP24pPEhlTm8mZ1MqSFJKZldVJWhKTSoyUy1QSVgrYWIuLWMkKG1ZKHFRJF5KaDg5OCFmS0E4SCtHL042OnRoM2llN09qaGB1aiRKNyVyMDVeKSFMO09mNTUrcVtMSE85KDM6JUlaJWZLYj9vcigoNSQkUGchNl9AakkhV1pKPmVwPVJKbjpPc2YiO05XWytcJ1woQGpwJ1YzZFpRRCJwaUEyIVkiRVFsW0ZNbCk/IWtzTDtiZDA5KkRqLzZENW81LEZXS2lAZ0BuMm1JJDspbyIiJHBpQ2grMm9hY21DX19sNj5DalFcOmVwSkZccDUuVnVVK2xrXTc4PmJbQjEjQzklXjJDKUsxLEpNb2RANzJqajRdSlU1I3AzOkcwcTcucktMSG00RWs8UVNgbyskL1R0UiwuMmk0VUdyXUQvbDFSbjVcQWNQTGJPIzYmbktSJD1sX0s7XCdYdTsyOSNyMzVgVVQoWk0jImcnUDksZydnal5PVHVKTVY4XVpjMDYiVUdPVGw0a2FZRSFTVVdVUDs4bW1HSl0lT1RIOzMkJlBBMUNvRyxYbGQxQGx0IWw2MDRdOy0/RF0+YzJsZzNdPWVHPEczaT5zXF5pRUJvVC1EPlQlQjxnPkNDcVFaMFdILCRhc1dQLVswO1BFI01VNyMqLGtudCwsMGdmMSdbT0dbQSJkOjY+OTgpbWVjLVZCcTNHcWI3WTEpbCJNQVdDN0FJYUVHUk51LlhNa2Fhb0lLcGF0ZV9bRyxCbFdOcWlxMUMkXFF0XjJkMFFGY1Bzc1c+T0lDMShHQDYrJChiKTdXVXEmXyJlRWI7X2MvYEJLZDVfbi8qTDNTaVUzYWVpYTM9bUxXUkw2TD51NVEpRiQnOE5tZG9uLEVrdHBBVioyNidWQWhSSzcuO2w8O0o/LzBWQi9eJzUiZXQsS0xRRVc+UVZUM0JjTFNtNVFWNis/UmBDTy1qVyRQYjM7L0dpXEZkUVVcVC4lKCg5M0RWdT5IR10rcihCNFZON28rZWEnSVlXckZrIlVbR1BHWCwuYCo3P01LZGNNSSdUczRrcjIrVzwlJ1VKTUNkVV1wIyUjTDpSJy08cEJqXik9XU9xJTVhSCNgRW4mc0Q2LExvJU5iOFY8azVBSTEvTUhcQjgpTT9VKmFdXVt0TScqYG5qQS1HIz88IlBCNjkuQSluMFA+U1YhYitqXyhlYiRwVz5wTjlAMzFRXTxxIjxyRS8mSiMvSmRHSzxOZkFMQVlMZEgtZV1JNFsiQTIwQVZuLiwpLVJDKTptJHA+Y21sPVw8YD44LEdzdUchcTJLREpQOXQvLF5eMGRbVzxfZDsqITJYPzYiTSY9WzxmOS5fP0xuY01ATksvLjBJN0skJlVlKyZdWi8zZzxeQz1DLiswMzBaaDNsND9ZWDFKZTJaQUJObiltZGBHbGdfXm4sRScnYjc2LCs0LDgwJ0NuXEd0UnJebEQiVCpUPU5scShnYiZpNSdyQHMvUFFRWy1pdDkqTlcrWiVQOjljZiVgU28rOmljJjZMKS5zcTpjV3Q2TW1bbVFMOy9xWz1MMlNKNExhNGdrZHVEY1QtUmxcQENUIkxLWjsuc0IhXDQ3PD9gbkAtQE8lMU9RJG5TWkJccDY/U2ZHVURwOENsRWxGJiJtRzhkWTZqSDw0LzI7bGFAKCkiYzonInAhQ0VoRlVEWSFWWTM3TypcTTBfZlZlWTI1Wi9TOmIzLWRvNEk1KWVnW2BwXUk/LmUlbU1fXGZHRWBNQ14kZiY0LHVjcVtPaCxIVWMiS0U+UzxOXjpLTGs9O05YQGcobmZdQWRWSmslUVdHb0AxU1VLLzY1PiRgKTpbY0trIltPPUQyTGxAQy88MEdMIUhTcF1Sazw6cVBxRTMrKjhbI1Q4XyhuR2FhSjooPycoaEo5STZzPkgvKis+MFxEYVQ+KzRRQWdYY3UqUjknOiQqWWE9O21kRD9pVGxdKUZKKE9fMkZtYF8kP1hGTz5nVC5WMW4vKDM5OmBnYy9GJFpzLkRvWWFlK1wxUVktP0p1aUEoVVdgayg9L3BHWE9ybDNHXi5QQmJHM2pbbT8nW08oQ25YSEFmOUE8YmlEXDtncWtLZGRGaEUxaChyPGIrcyZEMVssM1FaQj8oOUUuV2FccicoWU4hXHExJUg7MyVWYlkhZjdYJWBhXiVcJE5hNCNNbiFSYFczS0R0JjBzaVhlQlYrNC9cR3VxPUUkRylIajVyV0RINl1nYGFXRkpVbWMlRFJWKy0rXmJAPldRWiJUJ1hdQ0laU0NlUjs3QiJFVFtPTiVhUCFna0plNT9PUTpBXC9dR2xoQVpAIzpgJFA6RGBkO2RCSFtLJDthVUgrIV0tOk5ITTk+byIzcDFBbyhUTmhvaHQvOVRETEBpQUJFcStHalxuYl0vTCpAK180WDBzIVNTUXRua0ZYL1lMXjRRXyRROClUYHExJDtYU211N0FsZ0hjbFNERzxOXSI+LG1oV1BrT2w4bHM4aXRMKUNoX2NMQ3JdcHMmZ3BvLiwyUVtaWUwxS2E1NGRgK2JraTpsMmJqKSE3P0wpOTdqb2VLdDsxWm5xZSp0LHBKaD9IXTlabGFHcmcwJiY8TWhST0VIKko3b0RGWjpWTEVnaEFFbjtBYSk5TEg8RVMxMiMpV1JGPD5LUCJdNm5AM29bPkFMQEwsKlBIdG84Vy5hRHJeMS8uZChZYWIuYCVOJElKQWRtNGYvYTI0VlNgdW9OM1w9UFA1RmxbPW9hQXVfJiNNQiFab11Rbypaajg5MDZdW29AU3E1MEdhRTctMzFcMyNyJW0hKG4oWzolcG8pLWdIW3UtLHJ0UDcsZy4yQDZQNHNDZ0gyLU8uVWQlblo9L3RuLEBzQDhvNGgjVShJRzIxVFwmOWJKVG1FJSVgM2IpQjYlKWg4cHQjYzppQW41VV0jQTYrXj1QNEhlTGM2J0BRVCE7cjIicUhTLjdba25vJSZfSj9fLSFaJjMkNGxlW2IjKlY2YlVwWylUX18rMjtOLUxpOUk+OS5wTyZyUFMucVtlWUAlXlNFO1dwOGNWQzRkQ21yR21tJUNJVFFXVldWbVZqNWZnPiJpS2xfSnAzYF9XXS1MOFNqKjlaKXNRSicrPC1jVU04PGNOPUZWNyNoaVJqTF0pQDZgQ1RoX1wyRUExIihINlg2bnJZaS9BVTojOFxyZFJubUFuOD9TYUhtNio+Vm9GclgwSF1hY2BQNkZTcUlOXTFJIjksOydsXFc/Tl48RTBiQ0RaNUJhT2xMZWsjaEpmc3JfLj9PZT5mLF0/RVcqay44bE42RzsrRT1OQz5wakdtQCokcExoVTw2aV1nLVlfOzBCJm8jJm02XmdOYVhWXiVKOyo1PWVJNmlSPF1FM05gNGFoWW9yU1Y6VSFFQlEvOS1lQ15ZMmxNVS5NRW41PklXSGsyN2NyKUIrYkUpb05JXW01Kz9SWjA3cyEublxOSydxXGZAWlAjJ1M1QF5gbm4jU3EjWlpZXUwtc3IhZmJNbi0rUWFhJm90J1RdYlNTbj1eJTZPVFVWQiwpWUghciVmUmszU1ZWVlc6bURlT1JrcU9edUpDdVJBbEc5Z2VdY25vYjFYLUFLOjtHajZFIzFZUicpU2o9YlgsVXMqWF9FKktJVSsqJG0kTSNKT18+LjRZclxnO0JrTXVNIjJJSjcxam84UGcuYSJUaFhKbmtjcSxbRFQuZHRbLT46WDxlc1RCTzVsNnJ1RmZidEBHJikhXF51XD83ckE6WD4jOzRlXEEsITx0bGYzTSxJcy05MlMxUU9kYS8hQElsQCFyfj5lbmRzdHJlYW0KZW5kb2JqCjEyIDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDg1NAo+PgpzdHJlYW0KR2IhJEM/I1MxRydTYylSLylENWxMKzNsIlpiKiMzPWJmNlwxdWtTcD9LcmtEU1tjInM8VnVOXFV0c1VdIUNfTmwsL25PY2M/bWlYaEBrcCIlYzNoOSlBcVhecWpyRnFhSHRnPk1paU0tLFRrZU1xIVFDW1pSQ1sqI2hdTXNyQydUNEEmXm0tVWFLUElPR2xYUFhdXyUwLWE7XV9AZSdibCNeSyxXK2FETDBVbiw8S1dSNG4sWkJcTmFcW1c5a2w1OT1TbmkqLTVCMCdBSTpLJzEqZSkwRVxSLkRsKlEkLSRxOVJrUkJQXGE5aypSIjohMzg4Ji09MnBdO1hQZnJIPUBmQDQjLDU3LmZrTzdZS2RxYVdWTF5bZlU4WnVXZmErWSYmQzAzN2csaiEwXXA8VkBYVz8hMEglbXQ9M1UqMyxDTUFwSmxGVDVuVSY0LmFeTiNPQ2RiUF5mLFssLU9YXUcyZzZBckk4PEZ0OXNDPFQvajc0STFHaVNoRzc6JEYxXTM0Xjk8Vz02bXEuO0YjK18pUGllP1I3XSdlaGVcc1ZOS0cwQz5FTlBlI0hsMlkxYz8mLSxYO0xqNHVebTF0bSgnaDNzZG1HKWBtZT0nRjBDO3I/JChyUlkoJmctV1krXCYrRDgpQ3FMRGgnTiU3QWcrU0leXmhPN0ZvPSlAO1pbTFlhQjdIRT1DUVFmamFzNVdeOiFNQzUlMWJDLVZEZmEpTSlMUGBHbFk9MDo4NV9PKDpeQ1I7Zz9HWF9UXExVR0ExZWU8RS1XYStOWmMldXJrIlRjZWc0WVdqIzkkIjwzQXAxckBSYWVcQ0VqcDlZXklEbjxuL0dSN2xfVTRsZD1nKERLcWxxMm9oN0lDST9wQlEuU21bImhoTjBPOic5Z1Y2QzViKDRoPkRNUlpodEktMFspNF9RbmswPF0yN19rMmAqbTZNK0xYR0xBSzltbUlmPkY2UTRiR1ExNzRwIVJEVFgwP3UjOSxXTUdrQmY5R0o1Ti1iO046Sj5XY1klPlw0IWU5SVpmdTldU2ZfbihIdEUpZ25BdTYxLksqajQuazJJXy1POm9OJl9TOlFGVTNMU1RhXnMmITQqXHJoXlk2U2NrTS9MR05FPyglRkV0Xiw2fj5lbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCAxMwowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwNjEgMDAwMDAgbiAKMDAwMDAwMDExMiAwMDAwMCBuIAowMDAwMDAwMjE5IDAwMDAwIG4gCjAwMDAwMDAzMjcgMDAwMDAgbiAKMDAwMDAwMDUzMCAwMDAwMCBuIAowMDAwMDAwNjQyIDAwMDAwIG4gCjAwMDAwMDA4NjUgMDAwMDAgbiAKMDAwMDAwMTA3MCAwMDAwMCBuIAowMDAwMDAxMTM5IDAwMDAwIG4gCjAwMDAwMDE0NTYgMDAwMDAgbiAKMDAwMDAwMTUyMiAwMDAwMCBuIAowMDAwMDA1MDA4IDAwMDAwIG4gCnRyYWlsZXIKPDwKL0lEIApbPDdjZjBjN2JmYzZmMzNmMzEyZmJmNDFhM2RkMWZlNGY4Pjw3Y2YwYzdiZmM2ZjMzZjMxMmZiZjQxYTNkZDFmZTRmOD5dCiUgUmVwb3J0TGFiIGdlbmVyYXRlZCBQREYgZG9jdW1lbnQgLS0gZGlnZXN0IChvcGVuc291cmNlKQoKL0luZm8gOSAwIFIKL1Jvb3QgOCAwIFIKL1NpemUgMTMKPj4Kc3RhcnR4cmVmCjU5NTMKJSVFT0YK",bin=atob(B),a=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);
+  document.getElementById("dl").href=URL.createObjectURL(new Blob([a],{type:"application/pdf"}));
 })();
 </script>
 </body>
